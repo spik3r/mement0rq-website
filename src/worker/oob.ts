@@ -129,7 +129,7 @@ oob.post("/oob/lookup", async (c) => {
   } finally {
     await reader.cancel();
   }
-  if (!/^[A-Za-z0-9_-]{24,128}$/.test(token)) return c.json({ error: "Callback tokens must be 24–128 letters, numbers, underscores, or hyphens." }, 400);
+  if (!/^[A-Za-z0-9_-]{8,128}$/.test(token)) return c.json({ error: "Callback tokens must be 8–128 letters, numbers, underscores, or hyphens." }, 400);
 
   try {
     return c.json(await lookupCollectorHits(token, c.env.OOB_COLLECTOR_ADMIN_TOKEN, readFeed));
