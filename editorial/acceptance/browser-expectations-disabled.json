@@ -1,0 +1,28 @@
+{
+  "origin": "loopback",
+  "index": "/blog",
+  "publishedReviewed": [
+    {
+      "id": "AiRecon",
+      "path": "/blog/ai-recon-rabbit-holes",
+      "landmark": "One guess became the basis for the next"
+    }
+  ],
+  "publishedUnreviewed": {
+    "path": "/blog/getting-started",
+    "meaning": "existing route with reviewed disabled only in checkout"
+  },
+  "draft": {
+    "id": "FirstBounty",
+    "title": "My first bounty",
+    "expectedIndexLink": false
+  },
+  "expectedEligibleIdsInOrder": [
+    "AiRecon"
+  ],
+  "global": {
+    "requireNoPageErrors": true,
+    "allowExternalRequests": false,
+    "requireBlogIndexAfterBack": true
+  }
+}

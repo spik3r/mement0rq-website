@@ -7,7 +7,7 @@ import Resources from "./pages/Resources";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import AiReconPost from "./pages/AiReconPost";
-import { pages, type PageId } from "./site-model";
+import { articles, pages, publishedArticle, type PageId } from "./site-model";
 
 const views = {
   Home: <Home />,
@@ -27,15 +27,21 @@ function Page({ id }: { id: PageId }) {
 }
 
 function App() {
+  const publicArticles = new Set(articles.flatMap((article) => publishedArticle(article)?.page ?? []));
+  const publicPages = (Object.keys(views) as PageId[]).filter((id) => {
+    const page = pages[id];
+    return !("parent" in page) || page.parent !== "Blog" || publicArticles.has(id);
+  });
   return (
     <>
       <GlobalStyles />
       <BrowserRouter>
         <Routes>
           <Route element={<PageLayout />}>
-            {(Object.keys(views) as PageId[]).map((id) => (
+            {publicPages.map((id) => (
               <Route key={id} path={pages[id].path} element={<Page id={id} />} />
             ))}
+            <Route path="*" element={<h1>Not found</h1>} />
           </Route>
         </Routes>
       </BrowserRouter>

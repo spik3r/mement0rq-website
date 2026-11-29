@@ -1,0 +1,19 @@
+[
+  {"name":"published reviewed article","input":{"editoriallyReviewed":true,"status":"published","hasArticlePage":true},"want":true},
+  {"name":"review explicitly false","input":{"status":"published","hasArticlePage":true,"editoriallyReviewed":false},"want":false},
+  {"name":"review missing","input":{"status":"published","hasArticlePage":true},"want":false},
+  {"name":"review null","input":{"status":"published","hasArticlePage":true,"editoriallyReviewed":null},"want":false},
+  {"name":"review string true","input":{"status":"published","hasArticlePage":true,"editoriallyReviewed":"true"},"want":false},
+  {"name":"review number one","input":{"status":"published","hasArticlePage":true,"editoriallyReviewed":1},"want":false},
+  {"name":"review wrong case only","input":{"status":"published","hasArticlePage":true,"EditoriallyReviewed":true},"want":false},
+  {"name":"published without article page","input":{"editoriallyReviewed":true,"status":"published","hasArticlePage":false},"want":false},
+  {"name":"draft with page","input":{"editoriallyReviewed":true,"status":"draft","hasArticlePage":true},"want":false},
+  {"name":"draft without page","input":{"editoriallyReviewed":true,"status":"draft","hasArticlePage":false},"want":false},
+  {"name":"unknown status","input":{"editoriallyReviewed":true,"status":"unknown","hasArticlePage":true},"want":false},
+  {"name":"wrong case","input":{"editoriallyReviewed":true,"status":"Published","hasArticlePage":true},"want":false},
+  {"name":"missing status","input":{"editoriallyReviewed":true,"hasArticlePage":true},"want":false},
+  {"name":"missing page fact","input":{"editoriallyReviewed":true,"status":"published"},"want":false},
+  {"name":"null status","input":{"editoriallyReviewed":true,"status":null,"hasArticlePage":true},"want":false},
+  {"name":"string page fact","input":{"editoriallyReviewed":true,"status":"published","hasArticlePage":"true"},"want":false},
+  {"name":"extraneous property","input":{"editoriallyReviewed":true,"status":"published","hasArticlePage":true,"extra":false},"want":false}
+]
