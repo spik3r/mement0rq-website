@@ -1,0 +1,52 @@
+name: Foundry editorial pilot (no deploy)
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  GOTOOLCHAIN: local
+
+jobs:
+  client-acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: spik3r/clanker-foundry
+          ref: 8842cae0991fbe0397dd84288563aeb32c421595
+          path: .foundry-pinned
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.27.3'
+          cache: false
+      - name: Check exact generator and artifact drift
+        run: |
+          git log -1 --format='checkout=%H tree=%T parents=%P'
+          test "$(git -C .foundry-pinned rev-parse HEAD)" = 8842cae0991fbe0397dd84288563aeb32c421595
+          go version
+          go -C .foundry-pinned/modeling/foundrygen build -o "$RUNNER_TEMP/foundrygen" ./cmd/foundrygen
+          "$RUNNER_TEMP/foundrygen" check --project . --foundry "$PWD/.foundry-pinned"
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.22.3'
+      - name: Install locked client and browser dependencies
+        run: |
+          node --version
+          npm --version
+          npm ci --ignore-scripts
+          node node_modules/playwright/cli.js install --with-deps --only-shell chromium
+      - name: Verify policy and exercise the client on loopback
+        run: bash editorial/acceptance/check-client.sh

@@ -1,3 +1,4 @@
+import { validate as canPublish } from "../editorial/generated/validator.ts";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
@@ -68,7 +69,11 @@ export function project(model) {
     "acceptance.json": {
       version: "site-acceptance/v1",
       index: pageExpectation(pages.Blog),
-      articles: articles.filter(({ status }) => status === "published").map(({ id, page, date }) =>
+      articles: articles.filter((article) => canPublish({
+        status: article.status,
+        hasArticlePage: own(pages, article.page) && pages[article.page].parent === "Blog",
+        editoriallyReviewed: article.editoriallyReviewed,
+      })).map(({ id, page, date }) =>
         ({ id, ...pageExpectation(pages[page]), date })),
       drafts: articles.filter(({ status }) => status === "draft").map(({ id, title }) => ({ id, title })),
     },

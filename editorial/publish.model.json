@@ -1,0 +1,24 @@
+{
+  "profile": "json-boolean/v1",
+  "root": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": [
+      {
+        "name": "status",
+        "required": true,
+        "schema": {"type": "string", "const": "published"}
+      },
+      {
+        "name": "hasArticlePage",
+        "required": true,
+        "schema": {"type": "boolean", "const": true}
+      },
+      {
+        "name": "editoriallyReviewed",
+        "required": true,
+        "schema": {"type": "boolean", "const": true}
+      }
+    ]
+  }
+}

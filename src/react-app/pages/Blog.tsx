@@ -1,9 +1,9 @@
 import PageHeading from "../components/PageHeading";
 import { BlogIndexPanel, TerminalBlock, PostRow, PostRowPlaceholder, PostList } from "../components/sections/Blog";
-import { articleDate, articles, pages } from "../site-model";
+import { articleDate, articles, pages, publishedArticle } from "../site-model";
 
 export default function Blog() {
-  const published = articles.filter((article) => article.status === "published");
+  const published = articles.flatMap((entry) => publishedArticle(entry) ?? []);
   return (
     <>
       <PageHeading page="Blog" />
@@ -20,18 +20,19 @@ export default function Blog() {
       <PostList>
         {articles.map((article, i) => {
           const index = String(i + 1).padStart(2, "0");
-          if (article.status === "published") {
-            const page = pages[article.page];
+          const publishedEntry = publishedArticle(article);
+          if (publishedEntry) {
+            const page = pages[publishedEntry.page];
             return (
               <PostRow key={article.id} to={page.path}>
                 <div className="left"><span className="number">{index}</span><span className="title">{page.heading}</span></div>
-                <time className="meta" dateTime={article.date}>{articleDate(article.date)}</time>
+                <time className="meta" dateTime={publishedEntry.date}>{articleDate(publishedEntry.date)}</time>
               </PostRow>
             );
           }
           return (
             <PostRowPlaceholder key={article.id}>
-              <div className="left"><span className="number">{index}</span><span className="title">{article.title}</span></div>
+              <div className="left"><span className="number">{index}</span><span className="title">{"title" in article ? article.title : article.id}</span></div>
               <span className="meta"><span className="status">drafting</span></span>
             </PostRowPlaceholder>
           );

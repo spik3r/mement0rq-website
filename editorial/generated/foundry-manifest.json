@@ -1,0 +1,24 @@
+{
+  "manifestVersion": "foundry-generator-manifest/v1",
+  "profile": "json-boolean/v1",
+  "generator": {
+    "id": "jsonvalidator",
+    "version": "1.1.0",
+    "toolchain": "go1.27.3"
+  },
+  "model": {
+    "canonicalSHA256": "e6859598ab7dc3aba1ee3b8ef9cf5abf58fa1c20c0a0676160fd6e7a248f163b"
+  },
+  "files": [
+    {
+      "path": "validator.go",
+      "sha256": "da51ffcbb2abbdabad1e8fb131de4d443159477936cea21df8e9cafaad0489d7",
+      "bytes": 927
+    },
+    {
+      "path": "validator.ts",
+      "sha256": "c3b7bead63a9cf5ff99238641fb2ab7cdd2b46bce9cf54d25cd14bf7c584f93f",
+      "bytes": 1238
+    }
+  ]
+}

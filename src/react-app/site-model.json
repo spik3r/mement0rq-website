@@ -43,8 +43,8 @@
   },
   "navigation": ["Home", "Resources", "Blog"],
   "articles": [
-    {"id": "AiRecon", "status": "published", "page": "AiRecon", "date": "2026-09", "readMinutes": 3},
-    { "id": "GettingStarted", "status": "published", "page": "GettingStarted", "date": "2026-05", "readMinutes": 5 },
+    {"id": "AiRecon", "status": "published", "page": "AiRecon", "date": "2026-09", "readMinutes": 3, "editoriallyReviewed": true},
+    { "id": "GettingStarted", "status": "published", "page": "GettingStarted", "date": "2026-05", "readMinutes": 5, "editoriallyReviewed": true },
     { "id": "FirstBounty", "status": "draft", "title": "My first bounty" }
   ],
   "components": [

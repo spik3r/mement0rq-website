@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import PageHeading from "../components/PageHeading";
-import { articleDate, articles, pages, type PageId } from "../site-model";
+import { articleDate, articles, pages, publishedArticle, type PageId } from "../site-model";
 import { BlogPostBlock, BlogPostDate, BlogPostBody } from "../components/blocks/BlogPost";
 
 export default function AiReconPost() {
-  const article = articles.find((entry) => entry.status === "published" && entry.page === "AiRecon");
-  if (article?.status !== "published") throw new Error("AiRecon must have published metadata");
+  const article = articles.flatMap((entry) => publishedArticle(entry) ?? []).find((entry) => entry.page === "AiRecon");
+  if (!article) throw new Error("AiRecon must have published metadata");
   return (
     <>
       <PageHeading page="AiRecon" article />

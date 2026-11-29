@@ -13,6 +13,11 @@
       "generator": "diagramgen",
       "model": "docs/model/sequence-ReadArticle.json",
       "out": "docs/model/rendered/sequence-ReadArticle"
+    },
+    {
+      "generator": "jsonvalidator",
+      "model": "editorial/publish.model.json",
+      "out": "editorial/generated"
     }
   ]
 }
