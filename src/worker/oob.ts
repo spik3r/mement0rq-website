@@ -1,13 +1,11 @@
-import { createHash, timingSafeEqual } from "node:crypto";
 import { Hono } from "hono";
 import { basicAuth } from "hono/basic-auth";
+import { verifyViewer, type ViewerCredentials } from "./oob-auth";
 import { FeedError, lookupCollectorHits } from "./collector-lookup";
 import workbench from "./assets/protobuf-workbench.html?raw";
 import { consolePage, endpointsPage, protobufPage, referencePage, toolsPage } from "./oob-page";
 
-type OobEnv = Env & {
-  OOB_VIEW_USERNAME?: string;
-  OOB_VIEW_PASSWORD?: string;
+type OobEnv = Env & ViewerCredentials & {
   OOB_HITS_SNAPSHOT?: string;
   OOB_HITS_FEED_URL?: string;
   OOB_HITS_FEED_TOKEN?: string;
@@ -17,10 +15,6 @@ type OobEnv = Env & {
 type Hit = { timestamp: number; protocol: string };
 const protocols = new Set(["HTTP", "HTTPS", "DNS", "SMTP"]);
 const oob = new Hono<{ Bindings: OobEnv; Variables: { nonce: string } }>();
-
-function digest(value: string) {
-  return createHash("sha256").update(value).digest();
-}
 
 function readHits(snapshot: string | undefined): Hit[] {
   if (!snapshot) return [];
@@ -51,11 +45,7 @@ oob.use("*", async (c, next) => {
 
   return basicAuth({
     realm: "mement0rq OOB hits",
-    verifyUser: (inputUsername, inputPassword) => {
-      const userMatches = timingSafeEqual(digest(inputUsername), digest(username));
-      const passwordMatches = timingSafeEqual(digest(inputPassword), digest(password));
-      return userMatches && passwordMatches;
-    },
+    verifyUser: (inputUsername, inputPassword) => verifyViewer(inputUsername, inputPassword, c.env),
   })(c, next);
 });
 
