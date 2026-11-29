@@ -1,7 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { Hono } from "hono";
 import { basicAuth } from "hono/basic-auth";
-import { parseCollectorHits } from "./collector-hits";
+import { FeedError, lookupCollectorHits } from "./collector-lookup";
 import workbench from "./assets/protobuf-workbench.html?raw";
 import { consolePage, endpointsPage, protobufPage, referencePage, toolsPage } from "./oob-page";
 
@@ -70,7 +70,7 @@ async function readFeed(url: string, token: string | undefined, maxBytes = 128 *
     cache: "no-store",
     signal: AbortSignal.timeout(8000),
   });
-  if (!response.ok || !response.body) throw new Error(`Feed unavailable (${response.status})`);
+  if (!response.ok || !response.body) throw new FeedError(response.status);
 
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
@@ -129,16 +129,13 @@ oob.post("/oob/lookup", async (c) => {
   } finally {
     await reader.cancel();
   }
-  if (!/^[A-Za-z0-9_-]{8,128}$/.test(token)) return c.json({ error: "Invalid callback token." }, 400);
+  if (!/^[A-Za-z0-9_-]{24,128}$/.test(token)) return c.json({ error: "Callback tokens must be 24–128 letters, numbers, underscores, or hyphens." }, 400);
 
   try {
-    const adminToken = c.env.OOB_COLLECTOR_ADMIN_TOKEN;
-    const endpoint = new URL(adminToken ? "https://hooks.mement0rq.com/oob/admin/hits" : "https://hooks.mement0rq.com/oob/hits");
-    endpoint.searchParams.set("token", token);
-    const hits = parseCollectorHits(JSON.parse(await readFeed(endpoint.href, adminToken, adminToken ? 512 * 1024 : 128 * 1024)));
-    return c.json({ source: "Collector", hits });
-  } catch {
-    return c.json({ error: "Could not load collector hits." }, 503);
+    return c.json(await lookupCollectorHits(token, c.env.OOB_COLLECTOR_ADMIN_TOKEN, readFeed));
+  } catch (error) {
+    if (error instanceof FeedError && error.status === 400) return c.json({ error: "The collector rejected this callback token." }, 400);
+    return c.json({ error: "Could not load collector hits. Check the collector service or try again." }, 503);
   }
 });
 
