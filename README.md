@@ -99,6 +99,12 @@ requires the `OOB_VIEW_USERNAME` and `OOB_VIEW_PASSWORD` secrets. Use a
 unique, randomly generated password. For local development use an ignored
 `.dev.vars` file. In production set the values in Worker Secrets.
 
+An optional second account uses `OOB_VIEW_WORK_USERNAME`,
+`OOB_VIEW_WORK_PASSWORD`, and `OOB_VIEW_WORK_EXPIRES_AT` Worker secrets. Set the
+expiry to an ISO 8601 timestamp. The second account is disabled when any value
+is missing or the timestamp has passed. Remove the secrets after the work
+account expires.
+
 For a collector callback, paste its token into `/monstera/oob` and select
 **Load token**. The Worker fetches public, token-scoped metadata from
 `https://hooks.mement0rq.com/oob/hits` and shows the method, path, time,
