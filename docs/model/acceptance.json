@@ -8,6 +8,14 @@
   },
   "articles": [
     {
+      "id": "KnownDoesntMeanFixed",
+      "path": "/blog/known-doesnt-mean-fixed",
+      "heading": "Known doesn’t mean fixed",
+      "title": "Known doesn’t mean fixed · mement0rq",
+      "description": "On duplicate bug bounty reports, faster bug hunting, and what a short status update could tell you.",
+      "date": "2026-12"
+    },
+    {
       "id": "AiRecon",
       "path": "/blog/ai-recon-rabbit-holes",
       "heading": "AI recon and the bugs we hadn’t actually found",
@@ -27,7 +35,7 @@
   "drafts": [
     {
       "id": "FirstBounty",
-      "title": "My first bounty"
+      "title": "My first paid bounty"
     }
   ]
 }

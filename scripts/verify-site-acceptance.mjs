@@ -11,7 +11,12 @@ const bodyLandmarks = new Map([
   ["/blog/ai-recon-rabbit-holes", "One guess became the basis for the next"],
   ["/blog/getting-started", "Scripting the boring parts"],
 ]);
-const unpublishedTitle = "My first bounty";
+const duplicateArticlePath = "/blog/known-doesnt-mean-fixed";
+const duplicateArticleHeading = "Known doesn’t mean fixed";
+const unpublishedTitle = "My first paid bounty";
+assert.ok(cases.articles.some(({ path, heading }) =>
+  path === duplicateArticlePath && heading === duplicateArticleHeading),
+"published baseline lost the duplicate report article");
 assert.equal(cases.index.path, "/blog", "public blog index must keep its URL");
 for (const path of bodyLandmarks.keys()) {
   assert.ok(cases.articles.some((entry) => entry.path === path), `published baseline lost ${path}`);
@@ -62,14 +67,25 @@ try {
     assert.equal(await title.evaluate((element) => element.closest("a,[role=link]") !== null), false);
   }
 
+  async function assertDuplicateArticleCopy() {
+    await main.getByText("I can now come second in record time.", { exact: false }).waitFor();
+    const status = main.getByText("I've always had a reply.", { exact: false });
+    await status.waitFor();
+    const text = await status.textContent();
+    assert.match(text, /potential account takeover and learn someone flagged it a month earlier/);
+    assert.match(text, /whether the risk has been reduced or when to check back/);
+  }
+
   for (const article of cases.articles) {
     await page.goto(url(cases.index.path));
     await assertScreen(cases.index);
     await main.locator(`a[href="${article.path}"]`).click();
     await assertScreen(article);
+    if (article.path === duplicateArticlePath) await assertDuplicateArticleCopy();
     await page.goto(url(article.path));
     await assertScreen(article);
     assert.equal(await main.locator("time").first().getAttribute("datetime"), article.date);
+    if (article.path === duplicateArticlePath) await assertDuplicateArticleCopy();
     if (bodyLandmarks.has(article.path)) {
       await main.getByRole("heading", { name: bodyLandmarks.get(article.path), exact: true }).waitFor();
     }

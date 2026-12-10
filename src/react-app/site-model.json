@@ -33,6 +33,13 @@
       "title": "AI recon and the bugs we hadn’t actually found · mement0rq",
       "description": "Rabbit holes, false excitement, and learning when to stop."
     },
+    "KnownDoesntMeanFixed": {
+      "path": "/blog/known-doesnt-mean-fixed",
+      "parent": "Blog",
+      "heading": "Known doesn’t mean fixed",
+      "title": "Known doesn’t mean fixed · mement0rq",
+      "description": "On duplicate bug bounty reports, faster bug hunting, and what a short status update could tell you."
+    },
     "GettingStarted": {
       "path": "/blog/getting-started",
       "parent": "Blog",
@@ -43,9 +50,10 @@
   },
   "navigation": ["Home", "Resources", "Blog"],
   "articles": [
+    { "id": "KnownDoesntMeanFixed", "status": "published", "page": "KnownDoesntMeanFixed", "date": "2026-12", "readMinutes": 1 },
     {"id": "AiRecon", "status": "published", "page": "AiRecon", "date": "2026-09", "readMinutes": 3},
     { "id": "GettingStarted", "status": "published", "page": "GettingStarted", "date": "2026-05", "readMinutes": 5 },
-    { "id": "FirstBounty", "status": "draft", "title": "My first bounty" }
+    { "id": "FirstBounty", "status": "draft", "title": "My first paid bounty" }
   ],
   "components": [
     { "id": "Browser", "kind": "actor", "label": "Reader’s browser" },
