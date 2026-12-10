@@ -7,6 +7,7 @@ import Resources from "./pages/Resources";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import AiReconPost from "./pages/AiReconPost";
+import KnownDoesntMeanFixedPost from "./pages/KnownDoesntMeanFixedPost";
 import { pages, type PageId } from "./site-model";
 
 const views = {
@@ -14,6 +15,7 @@ const views = {
   Resources: <Resources />,
   Blog: <Blog />,
   AiRecon: <AiReconPost />,
+  KnownDoesntMeanFixed: <KnownDoesntMeanFixedPost />,
   GettingStarted: <BlogPost />,
 } satisfies Record<PageId, ReactElement>;
 
